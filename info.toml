@@ -781,6 +781,15 @@ hint      = "From modules/app, the folder modules/db is ../db."
 docs      = "https://developer.hashicorp.com/terraform/language/modules/sources#local-paths"
 
 [[exercises]]
+name      = "design1"
+path      = "exercises/design/design1"
+topic     = "design"
+mode      = "plan"
+objective = "5c"
+hint      = "Each module has a variable for what it needs and an output for what the next one needs: module.network.name, module.database.name."
+docs      = "https://developer.hashicorp.com/terraform/language/modules/develop"
+
+[[exercises]]
 name      = "providers3"
 path      = "exercises/providers/providers3"
 topic     = "providers"

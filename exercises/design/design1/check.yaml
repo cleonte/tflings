@@ -1,0 +1,20 @@
+plan:
+  - expr: plan.resource_changes.exists(r, r.address == "module.network.terraform_data.this")
+    message: "The network resource should be in a module called network, as terraform_data.this."
+  - expr: plan.resource_changes.exists(r, r.address == "module.database.terraform_data.this")
+    message: "The database resource should be in a module called database, as terraform_data.this."
+  - expr: plan.resource_changes.exists(r, r.address == "module.app.terraform_data.this")
+    message: "The app resource should be in a module called app, as terraform_data.this."
+  - expr: plan.resource_changes.all(r, r.address.startsWith("module."))
+    message: "No resource should stay in the root module: main.tf only calls modules."
+  - expr: plan.resource_changes.filter(r, r.address == "module.app.terraform_data.this").all(r, r.change.after.input == "app-db-net-orders")
+    message: "The modules should be wired in a chain: network, then database, then app. The app input should be app-db-net-orders."
+variants:
+  - vars: { name: "payments" }
+    plan:
+      - expr: plan.resource_changes.filter(r, r.address == "module.app.terraform_data.this").all(r, r.change.after.input == "app-db-net-payments")
+        message: "The name given to the root should reach all three modules through their variables."
+explanation: >-
+  A module with one job has one reason to change and can be read, reused and
+  tested alone. Its variables are everything it needs and its outputs are
+  everything others may use; the root only connects them.
