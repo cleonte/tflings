@@ -1,0 +1,16 @@
+plan:
+  - expr: plan.resource_changes.exists(r, r.address == "module.store.terraform_data.memory")
+    message: "The root should build the store: a module called store that uses modules/memory-store."
+  - expr: "!plan.resource_changes.exists(r, r.address.contains(\"module.app.module.\"))"
+    message: "The app should not build a store of its own any more: no module call inside modules/app."
+  - expr: plan.resource_changes.filter(r, r.address == "module.app.terraform_data.this").all(r, r.change.after.input == "app-on-memory-orders")
+    message: "The app should get the id of the store through an input: app-on-memory-orders."
+variants:
+  - vars: { name: "payments" }
+    plan:
+      - expr: plan.resource_changes.filter(r, r.address == "module.app.terraform_data.this").all(r, r.change.after.input == "app-on-memory-payments")
+        message: "The name should reach the store, and the store id should reach the app."
+explanation: >-
+  The app now depends on a value it is given, not on a module it chose. Any
+  module with the same output can supply it, and the app is never edited to
+  change the store.
