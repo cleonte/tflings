@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A new `design` topic: module design, taught through the ideas behind SOLID (Terraform has no classes, so the unit is the module), all provider-free. `design1` (one module, one job: split a root into network, database and app modules), `design2` (open for extension: a module builds what its input lists, checked again with another list) and `design3` (depend on an input: the root builds the store and hands its id to the app, with a second store that has the same contract). 106 exercises.
+
 ## [0.12.0] - 2026-11-28
 
 ### Added
