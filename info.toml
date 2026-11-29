@@ -790,6 +790,15 @@ hint      = "Each module has a variable for what it needs and an output for what
 docs      = "https://developer.hashicorp.com/terraform/language/modules/develop"
 
 [[exercises]]
+name      = "design2"
+path      = "exercises/design/design2"
+topic     = "design"
+mode      = "plan"
+objective = "5c"
+hint      = "for_each = toset(var.names) on one resource, and each.key as its input."
+docs      = "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+
+[[exercises]]
 name      = "providers3"
 path      = "exercises/providers/providers3"
 topic     = "providers"

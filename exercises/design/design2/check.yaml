@@ -1,0 +1,11 @@
+plan:
+  - expr: '["a", "b", "c", "d"].all(n, plan.resource_changes.exists(r, r.address == "module.network.terraform_data.subnet[\"" + n + "\"]"))'
+    message: "There should be one module.network.terraform_data.subnet for each of the names a, b, c and d (use for_each, one resource called subnet)."
+variants:
+  - vars: { names: '["x", "y"]' }
+    plan:
+      - expr: plan.resource_changes.map(r, r.address).sort() == ["module.network.terraform_data.subnet[\"x\"]", "module.network.terraform_data.subnet[\"y\"]"]
+        message: "The subnets should follow the list the module is given: exactly one for each name, and no others."
+explanation: >-
+  A module that builds what its inputs describe is open to extension: a new
+  subnet is a new value in the root, and the module is never edited again.
