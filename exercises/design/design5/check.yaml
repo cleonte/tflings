@@ -1,0 +1,14 @@
+plan:
+  - expr: plan.planned_values.outputs.label.value == "prod-orders"
+    message: "The label should still be prod-orders."
+config:
+  - expr: config.root_module.module_calls.notify.module.variables.size() == 2 && "name" in config.root_module.module_calls.notify.module.variables && "env" in config.root_module.module_calls.notify.module.variables
+    message: "The module should ask for the two inputs it uses, name and env, and nothing else."
+  - expr: config.root_module.module_calls.notify.module.outputs.size() == 1 && "id" in config.root_module.module_calls.notify.module.outputs
+    message: "The module should export only id, the one output that is read."
+  - expr: config.root_module.module_calls.notify.expressions.size() == 2
+    message: "The call should pass only name and env."
+explanation: >-
+  A small interface is easy to learn, to call and to change. What a module
+  never uses should not be an input, and what nobody reads should not be an
+  output.

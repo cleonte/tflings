@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Four more exercises in the `design` topic, all provider-free: `design4` (a replacement keeps the contract: fix the module that breaks the variable and output names the root was written against), `design5` (ask for little, give little: trim a module's unused variables and outputs, checked on the configuration), `design6` (fix, objective 6d: split a root into modules with `moved` blocks and rebuild nothing) and `design7` (one module called three times instead of three copies). 110 exercises.
+
 ## [0.13.0] - 2026-11-29
 
 ### Added

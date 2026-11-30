@@ -1,0 +1,17 @@
+plan:
+  - expr: plan.resource_changes.exists(r, r.address == "module.store.terraform_data.b")
+    message: "store-b should build terraform_data.b."
+  - expr: plan.planned_values.outputs.store_id.value == "b-orders"
+    message: "store_id should be b-orders: store-b has to give the root an output called id."
+files:
+  - expr: files["main.tf"].contains("./modules/store-b") && files["main.tf"].matches("name\\s*=\\s*var\\.name") && files["main.tf"].contains("module.store.id")
+    message: "Do not change main.tf: the module has to follow the contract, not the other way round."
+variants:
+  - vars: { name: "payments" }
+    plan:
+      - expr: plan.planned_values.outputs.store_id.value == "b-payments"
+        message: "The name given to the root should reach the store."
+explanation: >-
+  A module that can stand in for another has the same variables and the same
+  outputs. When the contract is kept, the caller never has to know which one it
+  has.
