@@ -1,0 +1,15 @@
+plan:
+  - expr: plan.resource_changes.filter(r, r.address == "module.web.terraform_data.this").all(r, r.change.after.input == "web:80")
+    message: "module.web should build web:80."
+  - expr: plan.resource_changes.filter(r, r.address == "module.api.terraform_data.this").all(r, r.change.after.input == "api:8080")
+    message: "module.api should build api:8080."
+  - expr: plan.resource_changes.filter(r, r.address == "module.worker.terraform_data.this").all(r, r.change.after.input == "worker:9000")
+    message: "module.worker should build worker:9000."
+  - expr: plan.resource_changes.size() == 3
+    message: "There should be three resources, one for each call."
+config:
+  - expr: config.root_module.module_calls.all(k, config.root_module.module_calls[k].source == "./modules/service")
+    message: "All three calls should use the same module, ./modules/service."
+explanation: >-
+  One module called three times is one place to fix and to review. What differs
+  between the callers is an input, not a copy of the file.

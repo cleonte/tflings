@@ -808,6 +808,42 @@ hint      = "modules/app gets a variable store_id; the root passes module.store.
 docs      = "https://developer.hashicorp.com/terraform/language/modules/develop/composition"
 
 [[exercises]]
+name      = "design4"
+path      = "exercises/design/design4"
+topic     = "design"
+mode      = "plan"
+objective = "5c"
+hint      = "Fix store-b, not main.tf: the variable is called name and the output id."
+docs      = "https://developer.hashicorp.com/terraform/language/modules/develop/composition"
+
+[[exercises]]
+name      = "design5"
+path      = "exercises/design/design5"
+topic     = "design"
+mode      = "plan"
+objective = "5c"
+hint      = "Keep variables name and env and the output id; remove the rest in the module and in the call."
+docs      = "https://developer.hashicorp.com/terraform/language/modules/develop/structure"
+
+[[exercises]]
+name      = "design7"
+path      = "exercises/design/design7"
+topic     = "design"
+mode      = "plan"
+objective = "5c"
+hint      = "modules/service has variables name and port; the root calls it three times."
+docs      = "https://developer.hashicorp.com/terraform/language/modules/develop/composition"
+
+[[exercises]]
+name      = "design6"
+path      = "exercises/design/design6"
+topic     = "design"
+mode      = "fix"
+objective = "6d"
+hint      = "A moved block per resource: from the root address to module.NAME.terraform_data.this."
+docs      = "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
+
+[[exercises]]
 name      = "providers3"
 path      = "exercises/providers/providers3"
 topic     = "providers"
