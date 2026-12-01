@@ -94,7 +94,7 @@ AWS_ENDPOINT_URL_S3_CONTROL=http://localhost:4577
 
 ## Floci
 
-- Run in **Docker only** (Floci 2.4.0 published no native binary), image **pinned by digest** (release **2.6.0**, whole suite proven on it 2026-12-01 with `make ci` on Terraform 1.12.2 and 1.17.2) `floci/floci@sha256:a0fbf944d7f338cc0856f1ef83831ea749ff2be71956eb7a7fce08fc21458e19`, container `tflings-floci`, published on `127.0.0.1:4577` (not 4566, which the user may use), data in the named volume `tflings-floci-data`. A bind mount does not work under Lima (`$HOME` is read-only to containers).
+- Run in **Docker only** (Floci 2.4.0 published no native binary), image **pinned by digest** (release **2.6.0**, whole suite proven on it 2026-12-01 with `make ci` on Terraform 1.12.2 and 1.17.2) `floci/floci@sha256:8e4febf54c41f18b68d7970e81143fea68ed5f50c54688fae0f23a122587a7b5`, container `tflings-floci`, published on `127.0.0.1:4577` (not 4566, which the user may use), data in the named volume `tflings-floci-data`. A bind mount does not work under Lima (`$HOME` is read-only to containers).
 - Recipe (spike 05; the hardened flags are verified, not yet in `spikes/floci.sh`):
   ```
   docker run -d --name tflings-floci -p 127.0.0.1:4577:4566 \
