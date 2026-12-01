@@ -8,7 +8,7 @@ tflings is "rustlings for Terraform": a Go CLI that teaches Terraform (aimed at 
 
 - `ROADMAP.md` — plan, decisions, phases, risks.
 - `spikes/` — Phase 0 experiments and their scripts (`env.sh`, `floci.sh`, per-spike `RESULTS.md`).
-- Siblings to copy from: `~/Work/git/k8s/k8slings` (CLI shell, workspace, markers, progress file, CEL checks, CI that proves every exercise) and `~/Work/git/go/golings`.
+- Siblings to copy from: `~/Work/git/lings/k8slings` (CLI shell, workspace, markers, progress file, CEL checks, CI that proves every exercise) and `~/Work/git/lings/golings`.
 - Source material for exercises: `~/Work/git/terraform/learn/tf-associate/` (12 days of notes and labs, Apache-2.0, not a git repo).
 
 ## Architecture (built; copied from k8slings, with Kubernetes replaced by Terraform + Floci)
