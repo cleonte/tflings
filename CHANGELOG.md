@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The pinned Floci is now 2.6.0 (was 2.5.0). Every exercise passes on it with Terraform 1.12.2 and 1.17.2. `tflings aws up` replaces an older container and keeps your data volume.
+
 ## [0.14.0] - 2026-11-30
 
 ### Added

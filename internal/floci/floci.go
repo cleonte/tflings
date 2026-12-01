@@ -18,10 +18,10 @@ import (
 
 // Image is the Floci image, pinned by digest (spike 05). Bumping it is a
 // deliberate change: run the whole exercise suite first.
-const Image = "floci/floci@sha256:a0fbf944d7f338cc0856f1ef83831ea749ff2be71956eb7a7fce08fc21458e19"
+const Image = "floci/floci@sha256:8e4febf54c41f18b68d7970e81143fea68ed5f50c54688fae0f23a122587a7b5"
 
 // Version is the Floci release the digest above is.
-const Version = "2.5.0"
+const Version = "2.6.0"
 
 // Config says which container to manage. The defaults are what tflings uses;
 // tests use another name, port and volume so they never touch the real one.
