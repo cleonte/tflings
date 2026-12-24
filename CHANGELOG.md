@@ -6,9 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-24
+
 ### Changed
 
+- Go dependencies updated, including Bubble Tea 2.4.1.
 - The pinned Floci is now 2.6.0 (was 2.5.0). Every exercise passes on it with Terraform 1.12.2 and 1.17.2. `tflings aws up` replaces an older container and keeps your data volume.
+
+### Security
+
+- Built with a current Go release, which fixes standard library vulnerabilities in the released binaries.
 
 ## [0.14.0] - 2026-11-30
 
@@ -196,7 +203,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First tagged version: the CLI (`init`, `list`, `run`, `hint`, `reset`, `solution`, `update`, `verify`, `watch`, `doctor`, `aws up|down|status|reset`, `tf`, `env`), plan, apply, fix and quiz exercises (54), proven on Terraform 1.12 and the latest, against the Floci AWS emulator.
 
-[Unreleased]: https://github.com/cleonte/tflings/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/cleonte/tflings/compare/v0.14.1...HEAD
+[0.14.1]: https://github.com/cleonte/tflings/compare/v0.14.0...v0.14.1
 [0.10.0]: https://github.com/cleonte/tflings/compare/v0.9.2...v0.10.0
 [0.9.2]: https://github.com/cleonte/tflings/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/cleonte/tflings/compare/v0.9.0...v0.9.1
